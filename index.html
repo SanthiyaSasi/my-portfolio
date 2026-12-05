@@ -426,6 +426,7 @@ footer{text-align:center;padding:30px 0;color:var(--muted);border-top:1px solid 
 /* ============ EDIT THESE ============ */
 const CONFIG = {
   email: "santhiyasasikumar36@gmail.com",
+  formKey: "fa4837208858b1b6c8a739ed08764976", // FormSubmit code for my email, so the address is not exposed to spam bots in the form
   linkedin: "https://www.linkedin.com/in/santhiya-sasikumar-profile",
   github: "https://github.com/SanthiyaSasi",
   leetcode: "https://leetcode.com/u/Santhiya_Sasikumar/",
@@ -552,7 +553,7 @@ form.addEventListener('submit',async e=>{
   };
   try{
     const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),15000);
-    const res=await fetch('https://formsubmit.co/ajax/'+CONFIG.email,{
+    const res=await fetch('https://formsubmit.co/ajax/'+CONFIG.formKey,{
       method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify(payload),signal:ctl.signal});
     clearTimeout(to);
