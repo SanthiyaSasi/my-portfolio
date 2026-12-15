@@ -568,9 +568,17 @@ form.addEventListener('submit',async e=>{
       throw new Error(data.message||('HTTP '+res.status));
     }
   }catch(err){
+    /* Backup: open a ready-filled email so the visitor's message is not lost. */
+    const su=encodeURIComponent(payload._subject);
+    const body=encodeURIComponent(payload.message+'\n\nFrom: '+payload.name+' ('+payload.email+')');
+    const a=document.createElement('a');
+    a.className='btn sm primary';a.textContent='Send by email instead';
+    if(isMobile)a.href='mailto:'+CONFIG.email+'?subject='+su+'&body='+body;
+    else{a.href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(CONFIG.email)+'&su='+su+'&body='+body;a.target='_blank';a.rel='noopener'}
+    const why=location.protocol==='file:'?'The form works only on a hosted website, not on a file opened from your device.':(err.message||'');
     alertBox.className='alert fail';
-    alertBox.innerHTML='❌ Sorry, your message could not be sent. Please try again later or email me directly at <a data-email href="#" style="text-decoration:underline">'+CONFIG.email+'</a>.';
-    setEmailLinks();
+    alertBox.textContent='❌ Your message could not be sent from this form. '+why;
+    alertBox.append(document.createElement('br'),a);
   }finally{btn.disabled=false;btn.textContent=label}
 });
 </script>
